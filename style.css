@@ -1,0 +1,324 @@
+* =====================================================
+   WeatherNow — style.css
+   
+   ===================================================== */
+
+/* ── CSS VARIABLES ─── */
+:root {
+  --bg:       #060e08;
+  --surface:  #0d1f11;
+  --surface2: #132918;
+  --border:   #1a3d22;
+  --accent:   #34d399;
+  --accent2:  #6ee7b7;
+  --warm:     #a3e635;
+  --text:     #dcfce7;
+  --muted:    #4d7a5a;
+  --danger:   #f87171;
+  --success:  #34d399;
+  --font-display: 'Syne', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+  --radius:    16px;
+  --radius-sm: 8px;
+}
+
+/* ── RESET ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-display);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 70% 10%, rgba(52,211,153,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 30% at 10% 80%, rgba(110,231,183,0.07) 0%, transparent 60%);
+}
+
+/* ── SKELETON ANIMATION ───────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #1a3d22 25%, #1f4d2a 50%, #1a3d22 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+  color: transparent !important;
+  user-select: none;
+  pointer-events: none;
+}
+.skeleton * { visibility: hidden; }
+
+/* ── LAYOUT ─────────────────────────────────────────── */
+.container { max-width: 900px; margin: 0 auto; }
+
+/* ── HEADER ─────────────────────────────────────────── */
+header { text-align: center; margin-bottom: 36px; }
+
+header h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+
+header p {
+  font-size: 0.82rem;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--warm), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── SEARCH BAR ──────────────────────────────────────── */
+.search-wrap { display: flex; gap: 10px; margin-bottom: 14px; }
+
+#city-input {
+  flex: 1;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+#city-input:focus       { border-color: var(--accent); }
+#city-input::placeholder { color: var(--muted); }
+
+#search-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #060e08;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 14px 28px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+#search-btn:hover    { opacity: 0.88; }
+#search-btn:active   { transform: scale(0.97); }
+#search-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── UNIT TOGGLE ─────────────────────────────────────── */
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.toggle-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+.unit-toggle {
+  display: flex;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.unit-toggle button {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.unit-toggle button.active {
+  background: var(--accent);
+  color: #060e08;
+  border-radius: 999px;
+}
+
+/* ── RECENT CHIPS ────────────────────────────────────── */
+#recent-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+  min-height: 0;
+}
+.chip {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 5px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── VALIDATION / ERROR BANNER ───────────────────────── */
+#validation-msg {
+  display: none;
+  background: rgba(163,230,53,0.10);
+  border: 1px solid rgba(163,230,53,0.25);
+  color: var(--warm);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+}
+
+#error-banner {
+  display: none;
+  background: rgba(248,113,113,0.1);
+  border: 1px solid rgba(248,113,113,0.3);
+  color: var(--danger);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+#retry-btn {
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 6px 16px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ── CURRENT WEATHER CARD ────────────────────────────── */
+#current-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+#current-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(52,211,153,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.current-left .city-name {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+.current-left .weather-desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-family: var(--font-mono);
+  margin-bottom: 18px;
+}
+.current-left .meta-row { display: flex; gap: 22px; flex-wrap: wrap; }
+
+.meta-item  { display: flex; flex-direction: column; gap: 2px; }
+.meta-label {
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.meta-value { font-size: 1rem; font-weight: 600; color: var(--text); }
+
+.current-right { text-align: right; }
+.current-right .temp-big {
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.current-right .weather-emoji { font-size: 2.4rem; display: block; margin-bottom: 4px; }
+.current-right .local-time    { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+
+/* ── FORECAST ROW ────────────────────────────────────── */
+.forecast-label {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+#forecast-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 32px;
+}
+.forecast-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 8px;
+  text-align: center;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.forecast-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+.forecast-card .fc-day {
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.forecast-card .fc-emoji { font-size: 1.6rem; margin-bottom: 8px; display: block; }
+.forecast-card .fc-high  { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+.forecast-card .fc-low   { font-size: 0.78rem; color: var(--muted); font-family: var(--font-mono); }
+
+/* ── SKELETON SIZE HELPERS ───────────────────────────── */
+.sk-line   { height: 14px; border-radius: 4px; margin: 6px 0; }
+.sk-circle { width: 40px; height: 40px; border-radius: 50%; margin: 8px auto; }
+.sk-title  { height: 28px; width: 60%; }
+.sk-temp   { height: 72px; width: 100%; border-radius: 8px; }
+
+/* ── RESPONSIVE ──────────────────────────────────────── */
+@media (max-width: 600px) {
+  #forecast-row  { grid-template-columns: repeat(4, 1fr); }
+  #current-card  { grid-template-columns: 1fr; }
+  .current-right { text-align: left; }
+}
+@media (max-width: 380px) {
+  #forecast-row { grid-template-columns: repeat(3, 1fr); }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WeatherNow — Real-Time Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <h1>WeatherNow</h1>
+    <p>Real-Time Weather Dashboard</p>
+  </header>
+
+  <!-- SEARCH BAR -->
+  <div class="search-wrap">
+    <input type="text" id="city-input" placeholder="Search a city… e.g. Tokyo, Paris, Kuala Lumpur" autocomplete="off"/>
+    <button id="search-btn">Search</button>
+  </div>
+
+  <!-- CONTROLS ROW: unit toggle -->
+  <div class="controls-row">
+    <div class="unit-toggle">
+      <button id="btn-c" class="active">°C</button>
+      <button id="btn-f">°F</button>
+    </div>
+    <span class="toggle-label">Toggle temperature unit</span>
+  </div>
+
+  <!-- RECENT SEARCHES (Bonus: populated by app.js from localStorage) -->
+  <div id="recent-chips"></div>
+
+  <!-- VALIDATION MESSAGE -->
+  <div id="validation-msg">⚠ Please enter at least 2 characters to search.</div>
+
+  <!-- ERROR BANNER -->
+  <div id="error-banner">
+    <span id="error-text">Something went wrong.</span>
+    <button id="retry-btn">Retry</button>
+  </div>
+
+  <!-- CURRENT WEATHER CARD -->
+  <div id="current-card">
+    <div class="current-left">
+      <div class="city-name skeleton sk-title sk-line" id="city-name">City Name</div>
+      <div class="weather-desc skeleton sk-line" id="weather-desc" style="width:40%; height:12px; margin-bottom:18px;">Loading…</div>
+      <div class="meta-row">
+        <div class="meta-item">
+          <span class="meta-label">Humidity</span>
+          <span class="meta-value skeleton sk-line" id="humidity" style="width:60px; height:18px;">—</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Wind</span>
+          <span class="meta-value skeleton sk-line" id="wind" style="width:70px; height:18px;">—</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Local Time</span>
+          <span class="meta-value skeleton sk-line" id="local-time" style="width:80px; height:18px;">—</span>
+        </div>
+      </div>
+    </div>
+    <div class="current-right">
+      <span class="weather-emoji skeleton sk-circle" id="weather-emoji">⛅</span>
+      <div class="temp-big skeleton sk-temp" id="temperature" style="width:120px;">--°</div>
+    </div>
+  </div>
+
+  <!-- 7-DAY FORECAST -->
+  <div class="forecast-label">7-Day Forecast</div>
+  <div id="forecast-row">
+    <!-- Populated by app.js -->
+  </div>
+
+</div><!-- /container -->
+
+<script src="app.js"></script>
+</body>
+</html>
